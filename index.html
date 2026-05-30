@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Ganga Maxx B2B Professional Quotation Engine - Multi-step institutional pricing">
+  <title>Ganga Maxx Pro | B2B Quotation Engine</title>
+
+  <!-- React 18 -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- jsPDF + html2canvas for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1B4D3E;
+      --primary-light: #2C7A4D;
+      --primary-dark: #0f3c30;
+      --primary-50: #f0fdf4;
+      --primary-100: #dcfce7;
+      --primary-200: #bbf7d0;
+      --accent: #eab308;
+      --accent-light: #fefce8;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warning: #f59e0b;
+      --warning-light: #fffbeb;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --info: #2563eb;
+      --info-light: #eff6ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 100%);
+      color: var(--gray-800);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes checkmark {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    .animate-slide-in-right { animation: slideInRight 0.35s ease-out forwards; }
+    .animate-slide-in-left { animation: slideInLeft 0.35s ease-out forwards; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .animate-spin { animation: spin 1s linear infinite; }
+    .animate-check { animation: checkmark 0.4s ease-out forwards; }
+
+    /* Layout */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    @media (max-width: 640px) {
+      .app-main { padding: 1rem; }
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .top-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.6875rem;
+      color: var(--gray-500);
+      font-weight: 500;
+      margin-top: -2px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--gray-200);
+      background: white;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .nav-btn:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-300);
+      color: var(--gray-800);
+    }
+    .nav-btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .nav-btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    /* Stepper */
+    .stepper {
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1.25rem 0;
+    }
+    .stepper-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .stepper-line {
+      position: absolute;
+      top: 20px;
+      left: 40px;
+      right: 40px;
+      height: 2px;
+      background: var(--gray-200);
+      z-index: 0;
+    }
+    .stepper-line-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+      transition: width 0.4s ease;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      transition: var(--transition);
+      background: white;
+      padding: 0 0.5rem;
+    }
+    .step:hover .step-circle:not(.step-active):not(.step-completed) {
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+    }
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid var(--gray-300);
+      background: white;
+      color: var(--gray-500);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .step-active .step-circle {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 0 0 4px rgba(27, 77, 62, 0.15);
+    }
+    .step-completed .step-circle {
+      border-color: var(--success);
+      background: var(--success);
+      color: white;
+    }
+    .step-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-align: center;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .step-active .step-label {
+      color: var(--primary);
+    }
+    .step-completed .step-label {
+      color: var(--success);
+    }
+    @media (max-width: 640px) {
+      .step-label { display: none; }
+      .stepper-line { top: 16px; }
+      .step-circle { width: 32px; height: 32px; font-size: 0.875rem; }
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gray-100);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .card:hover { box-shadow: var(--shadow-xl); }
+    .card-body { padding: 2rem; }
+    @media (max-width: 640px) {
+      .card-body { padding: 1.25rem; }
+    }
+
+    /* Typography */
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-gray-400 { color: var(--gray-400); }
+    .text-gray-500 { color: var(--gray-500); }
+    .text-gray-600 { color: var(--gray-600); }
+    .text-gray-700 { color: var(--gray-700); }
+    .text-primary { color: var(--primary); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-success { color: var(--success); }
+
+    /* Form Elements */
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 0.375rem;
+    }
+    .form-label-required::after {
+      content: ' *';
+      color: var(--danger);
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      background: white;
+      font-size: 0.9375rem;
+      color: var(--gray-800);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--gray-400); }
+    .form-input:hover, .form-select:hover, .form-textarea:hover { border-color: var(--gray-300); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(44, 122, 77, 0.12);
+    }
+    .form-input.error, .form-select.error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+    }
+    .form-error {
+      font-size: 0.8125rem;
+      color: var(--danger);
+      margin-top: 0.375rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .form-hint {
+      font-size: 0.8125rem;
+      color: var(--gray-500);
+      margin-top: 0.375rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-secondary {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--gray-200); }
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger:hover:not(:disabled) { background: #fecaca; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gray-600);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--gray-100); color: var(--gray-800); }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--primary-50); }
+    .btn-sm { padding: 0.5rem 1rem; font-size: 0.8125rem; border-radius: var(--radius-sm); }
+    .btn-lg { padding: 1rem 2rem; font-size: 1rem; border-radius: var(--radius-lg); }
+    .btn-xl {
+      padding: 1.125rem 2rem;
+      font-size: 1.0625rem;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      font-weight: 700;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-primary { background: var(--primary-100); color: var(--primary); }
+    .badge-secondary { background: var(--gray-100); color: var(--gray-600); }
+    .badge-accent { background: var(--accent-light); color: #92400e; }
+    .badge-success { background: var(--success-light); color: var(--success); }
+    .badge-danger { background: var(--danger-light); color: var(--danger); }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--gray-800);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .page-subtitle {
+      font-size: 0.9375rem;
+      color: var(--gray-500);
+      margin-top: 0.25rem;
+    }
+
+    /* Quantity Stepper */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 2.25rem;
+      height: 2.5rem;
+      border: none;
+      background: var(--gray-50);
+      color: var(--gray-600);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-stepper button:hover { background: var(--gray-100); color: var(--gray-800); }
+    .qty-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qty-stepper input {
+      width: 3.5rem;
+      height: 2.5rem;
+      border: none;
+      border-left: 1.5px solid var(--gray-200);
+      border-right: 1.5px solid var(--gray-200);
+      text-align: center;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      -moz-appearance: textfield;
+    }
+    .qty-stepper input::-webkit-outer-spin-button,
+    .qty-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .qty-stepper input:focus { outline: none; background: var(--gray-50); }
+
+    /* Line Items */
+    .line-item {
+      background: var(--gray-50);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 0.875rem;
+      transition: var(--transition);
+      position: relative;
+    }
+    .line-item:hover { border-color: var(--gray-200); box-shadow: var(--shadow-sm); }
+    .line-item.error { border-color: var(--danger); background: var(--danger-light); }
+    .line-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .line-item-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-400);
+      background: white;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Institution Cards */
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .inst-grid { grid-template-columns: 1fr; }
+    }
+    .inst-card {
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      background: white;
+      position: relative;
+    }
+    .inst-card:hover {
+      border-color: var(--primary-200);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .inst-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-50);
+      box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.1);
+    }
+    .inst-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .inst-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gray-800);
+      margin-bottom: 0.25rem;
+    }
+    .inst-desc {
+      font-size: 0.8125rem;
+      color: var(--gray-500);
+      margin-bottom: 0.75rem;
+    }
+    .inst-discount {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background: var(--primary-100);
+      color: var(--primary);
+    }
+    .inst-check {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--success);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.3s ease;
+    }
+    .inst-card.selected .inst-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Quote Display */
+    .quote-paper {
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      padding: 2.5rem;
+      position: relative;
+    }
+    @media (max-width: 640px) {
+      .quote-paper { padding: 1.25rem; }
+    }
+    .quote-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(27, 77, 62, 0.035);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+    .quote-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.875rem;
+      margin: 1.25rem 0;
+    }
+    .quote-table th {
+      background: var(--gray-50);
+      color: var(--gray-600);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+      padding: 0.75rem;
+      border-bottom: 2px solid var(--gray-200);
+      text-align: left;
+    }
+    .quote-table td {
+      padding: 0.875rem 0.75rem;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: top;
+      color: var(--gray-700);
+    }
+    .quote-table tr:last-child td { border-bottom: none; }
+    .quote-table .text-right { text-align: right; }
+    .quote-table .text-center { text-align: center; }
+
+    /* Summary Block */
+    .summary-block {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--gray-200);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.625rem 0;
+      font-size: 0.9375rem;
+      color: var(--gray-600);
+      border-bottom: 1px dashed var(--gray-200);
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row.total {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding-top: 0.875rem;
+      margin-top: 0.625rem;
+      border-top: 2px solid var(--gray-300);
+      border-bottom: none;
+    }
+
+    /* Toast System */
+    .toast-container {
+      position: fixed;
+      top: 80px;
+      right: 1rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 400px;
+      width: calc(100% - 2rem);
+    }
+    .toast {
+      background: white;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xl);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      animation: toastIn 0.3s ease-out forwards;
+      border-left: 4px solid var(--primary);
+    }
+    .toast.toast-exit { animation: toastOut 0.25s ease-in forwards; }
+    .toast-success { border-left-color: var(--success); }
+    .toast-error { border-left-color: var(--danger); }
+    .toast-warning { border-left-color: var(--warning); }
+    .toast-info { border-left-color: var(--info); }
+    .toast-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .toast-content { flex: 1; min-width: 0; }
+    .toast-title { font-weight: 600; font-size: 0.875rem; color: var(--gray-800); margin-bottom: 0.125rem; }
+    .toast-message { font-size: 0.8125rem; color: var(--gray-600); }
+    .toast-close {
+      background: none;
+      border: none;
+      color: var(--gray-400);
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .toast-close:hover { color: var(--gray-600); background: var(--gray-100); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .modal {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: slideInRight 0.25s ease-out;
+    }
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 1.25rem 1.5rem; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* History Item */
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-100);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      background: white;
+    }
+    .history-item:hover { border-color: var(--primary-light); background: #f8fafc; }
+    .history-item:active { transform: scale(0.99); }
+    .history-meta { font-size: 0.75rem; color: var(--gray-500); margin-top: 0.125rem; }
+
+    /* Page Actions */
+    .page-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gray-200);
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .page-actions { flex-direction: column-reverse; }
+      .page-actions .btn { width: 100%; }
+    }
+
+    /* Review Card */
+    .review-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .review-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-500);
+      margin-bottom: 0.25rem;
+    }
+    .review-value {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print { display: none !important; }
+      .quote-paper {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        page-break-inside: avoid;
+      }
+      .top-nav, .stepper, .app-main { padding: 0; }
+      .card { box-shadow: none; border: none; }
+      .card-body { padding: 0; }
+    }
+
+    /* Utility */
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .w-full { width: 100%; }
+    .flex-1 { flex: 1; }
+    .grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 640px) {
+      .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+    }
+    .overflow-x-auto { overflow-x: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Section Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2rem 0 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--gray-700);
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+    .section-divider::before, .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      color: var(--gray-400);
+    }
+    .empty-state-icon { font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.5; }
+    .empty-state-title { font-weight: 700; color: var(--gray-600); margin-bottom: 0.375rem; font-size: 1.125rem; }
+    .empty-state-desc { font-size: 0.9375rem; max-width: 400px; margin: 0 auto; }
+
+    /* Progress Summary Sidebar (desktop) */
+    .layout-split {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout-split { grid-template-columns: 1fr; }
+    }
+    .sticky-sidebar {
+      position: sticky;
+      top: 200px;
+    }
+    @media (max-width: 1024px) {
+      .sticky-sidebar { position: static; }
+    }
+
+    /* Mini Summary */
+    .mini-summary {
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-100);
+      padding: 1.25rem;
+    }
+    .mini-summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.8125rem;
+      color: var(--gray-600);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .mini-summary-row:last-child { border-bottom: none; }
+    .mini-total {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+      border-top: 2px solid var(--gray-200);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useCallback, useMemo, useRef, memo } = React;
+
+    // ==================== CONSTANTS ====================
+    const MASTER_PRODUCTS = [
+      { id: "floor_cleaner", name: "Maxx Floor Cleaner (5L Canister)", basePrice: 500, category: "Cleaning" },
+      { id: "disinfectant", name: "Maxx Disinfectant Surface Spray (1L Bottle)", basePrice: 250, category: "Hygiene" },
+      { id: "microfiber", name: "Premium Microfiber Cloths (Pack of 10)", basePrice: 350, category: "Accessories" },
+      { id: "mop", name: "Heavy-Duty Industrial Mop Set", basePrice: 850, category: "Equipment" },
+      { id: "handwash", name: "EcoMaxx Hand Wash (5L Refill)", basePrice: 600, category: "Hygiene" }
+    ];
+
+    const INSTITUTIONS = [
+      { value: "general", label: "General / Standard Business", discount: 0, icon: "🏭", desc: "Standard B2B pricing with no additional institutional discounts." },
+      { value: "hospital", label: "Hospital / Healthcare", discount: 10, icon: "🏥", desc: "Healthcare institutions receive 10% discount on all catalog items." },
+      { value: "school", label: "School / Educational Institution", discount: 15, icon: "📚", desc: "Educational institutions receive our highest discount tier at 15%." },
+      { value: "hotel", label: "Hotel / Corporate Office", discount: 5, icon: "🏨", desc: "Hospitality and corporate sectors receive 5% institutional pricing." }
+    ];
+
+    const PAGES = [
+      { id: 0, key: 'customer', label: 'Customer', icon: '👤', title: 'Customer Details' },
+      { id: 1, key: 'institution', label: 'Institution', icon: '🏢', title: 'Institutional Profile' },
+      { id: 2, key: 'items', label: 'Line Items', icon: '📦', title: 'Line Items' },
+      { id: 3, key: 'quotation', label: 'Quotation', icon: '📄', title: 'Official Quotation' }
+    ];
+
+    const STORAGE_KEYS = {
+      APP_STATE: 'ganga_maxx_v3_state',
+      HISTORY: 'ganga_maxx_v3_history'
+    };
+
+    // ==================== UTILITIES ====================
+    const formatINR = (amount) => {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(amount);
+    };
+
+    const formatDate = (date) => {
+      return new Intl.DateTimeFormat('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(date);
+    };
+
+    const generateQuoteNumber = () => {
+      const prefix = 'GMX';
+      const timestamp = Date.now().toString(36).toUpperCase();
+      const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+      return `${prefix}-${timestamp}-${random}`;
+    };
+
+    const debounce = (fn, delay) => {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+      };
+    };
+
+    const findProduct = (name) => MASTER_PRODUCTS.find(p => p.name === name);
+
+    // ==================== CORE ENGINE ====================
+    const computeQuotation = (institutionValue, lineItems, customer) => {
+      const inst = INSTITUTIONS.find(i => i.value === institutionValue) || INSTITUTIONS[0];
+
+      let lineBreakdown = [];
+      let grossTotalAfterBulk = 0;
+      let unrecognizedItems = [];
+      let warningMessages = [];
+      let errors = [];
+
+      lineItems.forEach((item, idx) => {
+        const qty = Math.max(1, parseInt(item.quantity) || 1);
+
+        if (item.isCustom) {
+          const customName = (item.customName || '').trim() || `Custom Item #${idx + 1}`;
+          const customPrice = parseFloat(item.customPrice) || 0;
+
+          if (!item.customName?.trim()) {
+            errors.push({ field: `item-${item.id}-name`, message: 'Product name is required' });
+          }
+
+          if (customPrice > 0) {
+            const subtotal = customPrice * qty;
+            grossTotalAfterBulk += subtotal;
+            lineBreakdown.push({
+              productName: customName,
+              qty,
+              basePrice: customPrice,
+              appliedDiscount: 'Custom Pricing',
+              subtotal,
+              isUnrecognized: false,
+              isCustom: true,
+              notes: item.notes || ''
+            });
+          } else {
+            unrecognizedItems.push({ name: customName, qty });
+            lineBreakdown.push({
+              productName: customName,
+              qty,
+              basePrice: 'TBD',
+              appliedDiscount: 'Pending Review',
+              subtotal: 'TBD',
+              isUnrecognized: true,
+              isCustom: true,
+              notes: item.notes || ''
+            });
+          }
+          return;
+        }
+
+        const product = findProduct(item.productName);
+        if (!product) {
+          unrecognizedItems.push({ name: item.productName || 'Unknown', qty });
+          lineBreakdown.push({
+            productName: item.productName || 'Unknown',
+            qty,
+            basePrice: 'TBD',
+            appliedDiscount: 'Not in catalog',
+            subtotal: 'TBD',
+            isUnrecognized: true,
+            notes: item.notes || ''
+          });
+          return;
+        }
+
+        const rawSubtotal = product.basePrice * qty;
+        let bulkDiscountAmount = 0;
+        let discountDesc = '—';
+
+        if (qty > 50) {
+          bulkDiscountAmount = rawSubtotal * 0.05;
+          discountDesc = '5% Bulk Discount (>50 units)';
+        } else if (qty > 20) {
+          bulkDiscountAmount = rawSubtotal * 0.02;
+          discountDesc = '2% Volume Discount (>20 units)';
+        }
+
+        const itemSubtotal = rawSubtotal - bulkDiscountAmount;
+        grossTotalAfterBulk += itemSubtotal;
+
+        lineBreakdown.push({
+          productName: product.name,
+          qty,
+          basePrice: product.basePrice,
+          appliedDiscount: discountDesc,
+          subtotal: itemSubtotal,
+          isUnrecognized: false,
+          isCustom: false,
+          notes: item.notes || ''
+        });
+      });
+
+      const institutionalDiscountAmount = grossTotalAfterBulk * (inst.discount / 100);
+      const netSubtotalBeforeTax = grossTotalAfterBulk - institutionalDiscountAmount;
+
+      let deliveryFee = 0;
+      let deliveryMessage = 'FREE';
+      if (netSubtotalBeforeTax < 2000 && netSubtotalBeforeTax > 0) {
+        deliveryFee = 250;
+        deliveryMessage = formatINR(250);
+      }
+
+      const gstAmount = netSubtotalBeforeTax * 0.18;
+      const finalTotal = netSubtotalBeforeTax + gstAmount + deliveryFee;
+      const movApplied = netSubtotalBeforeTax > 0 && netSubtotalBeforeTax < 2000;
+
+      return {
+        lineBreakdown,
+        grossTotalAfterBulk,
+        discountPercent: inst.discount,
+        institutionalDiscountAmount,
+        netSubtotalBeforeTax,
+        gstAmount,
+        deliveryFee,
+        deliveryMessage,
+        finalTotal,
+        institutionDisplay: `${inst.icon} ${inst.label} (${inst.discount}% discount)`,
+        warningMessages,
+        unrecognizedItems,
+        movApplied,
+        errors,
+        quoteNumber: generateQuoteNumber(),
+        generatedAt: new Date(),
+        customer
+      };
+    };
+
+    // ==================== HOOKS ====================
+    const useLocalStorage = (key, initialValue) => {
+      const [stored, setStored] = useState(() => {
+        try {
+          const item = window.localStorage.getItem(key);
+          return item ? JSON.parse(item) : initialValue;
+        } catch (e) { return initialValue; }
+      });
+
+      const setValue = useCallback((value) => {
+        try {
+          const valueToStore = value instanceof Function ? value(stored) : value;
+          setStored(valueToStore);
+          window.localStorage.setItem(key, JSON.stringify(valueToStore));
+        } catch (e) { console.error('localStorage error:', e); }
+      }, [key, stored]);
+
+      return [stored, setValue];
+    };
+
+    const useToast = () => {
+      const [toasts, setToasts] = useState([]);
+
+      const addToast = useCallback((message, type = 'info', title = '') => {
+        const id = Date.now() + Math.random();
+        setToasts(prev => [...prev, { id, message, type, title }]);
+        setTimeout(() => {
+          setToasts(prev => prev.map(t => t.id === id ? { ...t, exiting: true } : t));
+          setTimeout(() => {
+            setToasts(prev => prev.filter(t => t.id !== id));
+          }, 250);
+        }, 4000);
+      }, []);
+
+      const removeToast = useCallback((id) => {
+        setToasts(prev => prev.map(t => t.id === id ? { ...t, exiting: true } : t));
+        setTimeout(() => {
+          setToasts(prev => prev.filter(t => t.id !== id));
+        }, 250);
+      }, []);
+
+      return { toasts, addToast, removeToast };
+    };
+
+    // ==================== COMPONENTS ====================
+
+    const ToastContainer = memo(({ toasts, onRemove }) => {
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      return (
+        <div className="toast-container no-print">
+          {toasts.map(toast => (
+            <div key={toast.id} className={`toast toast-${toast.type} ${toast.exiting ? 'toast-exit' : ''}`} role="alert">
+              <span className="toast-icon">{icons[toast.type]}</span>
+              <div className="toast-content">
+                {toast.title && <div className="toast-title">{toast.title}</div>}
+                <div className="toast-message">{toast.message}</div>
+              </div>
+              <button className="toast-close" onClick={() => onRemove(toast.id)} aria-label="Dismiss notification">✕</button>
+            </div>
+          ))}
+        </div>
+      );
+    });
+
+    const QuantityStepper = memo(({ value, onChange, min = 1, max = 9999 }) => {
+      const handleDec = () => onChange(Math.max(min, value - 1));
+      const handleInc = () => onChange(Math.min(max, value + 1));
+      const handleInput = (e) => {
+        const val = parseInt(e.target.value) || min;
+        onChange(Math.max(min, Math.min(max, val)));
+      };
+      return (
+        <div className="qty-stepper">
+          <button type="button" onClick={handleDec} disabled={value <= min} aria-label="Decrease quantity">−</button>
+          <input type="number" value={value} onChange={handleInput} aria-label="Quantity" />
+          <button type="button" onClick={handleInc} disabled={value >= max} aria-label="Increase quantity">+</button>
+        </div>
+      );
+    });
+
+    // ==================== PAGE 1: CUSTOMER DETAILS ====================
+    const CustomerPage = memo(({ customer, onChange, onNext, errors }) => {
+      const hasErrors = errors.length > 0;
+
+      return (
+        <div className="animate-fade-in">
+          <div className="page-header">
+            <h1 className="page-title">👤 Customer Details</h1>
+            <p className="page-subtitle">Enter the billing and delivery information for this quotation.</p>
+          </div>
+
+          <div className="card">
+            <div className="card-body">
+              <div className="grid-cols-2">
+                <div className="form-group">
+                  <label className="form-label form-label-required">Contact Name</label>
+                  <input
+                    type="text"
+                    id="cust-name"
+                    className={`form-input ${!customer.name && hasErrors ? 'error' : ''}`}
+                    placeholder="Full name of contact person"
+                    value={customer.name}
+                    onChange={(e) => onChange('name', e.target.value)}
+                    autoFocus
+                  />
+                  {!customer.name && hasErrors && <div className="form-error">Contact name is required</div>}
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Company / Institution</label>
+                  <input
+                    type="text"
+                    id="cust-company"
+                    className="form-input"
+                    placeholder="Organization name"
+                    value={customer.company}
+                    onChange={(e) => onChange('company', e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="grid-cols-2">
+                <div className="form-group">
+                  <label className="form-label">Email Address</label>
+                  <input
+                    type="email"
+                    id="cust-email"
+                    className="form-input"
+                    placeholder="email@company.com"
+                    value={customer.email}
+                    onChange={(e) => onChange('email', e.target.value)}
+                  />
+                  <div className="form-hint">Required for sending quotation via email</div>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="cust-phone"
+                    className="form-input"
+                    placeholder="+91-98765-43210"
+                    value={customer.phone}
+                    onChange={(e) => onChange('phone', e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="grid-cols-2">
+                <div className="form-group">
+                  <label className="form-label">Delivery Address</label>
+                  <input
+                    type="text"
+                    id="cust-address"
+                    className="form-input"
+                    placeholder="Street, City, State, PIN Code"
+                    value={customer.address}
+                    onChange={(e) => onChange('address', e.target.value)}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">GSTIN (Optional)</label>
+                  <input
+                    type="text"
+                    id="cust-gstin"
+                    className="form-input"
+                    placeholder="22AAAAA0000A1Z5"
+                    value={customer.gstin}
+                    onChange={(e) => onChange('gstin', e.target.value.toUpperCase())}
+                    maxLength={15}
+                  />
+                  <div className="form-hint">15-character GST Identification Number</div>
+                </div>
+              </div>
+
+              <div className="page-actions no-print">
+                <div></div>
+                <button className="btn btn-primary btn-lg" id="btn-cust-next" onClick={onNext}>
+                  Next: Institutional Profile →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    });
+
+    // ==================== PAGE 2: INSTITUTIONAL PROFILE ====================
+    const InstitutionPage = memo(({ institution, onChange, onNext, onBack }) => {
+      const selected = INSTITUTIONS.find(i => i.value === institution);
+
+      return (
+        <div className="animate-fade-in">
+          <div className="page-header">
+            <h1 className="page-title">🏢 Institutional Profile</h1>
+            <p className="page-subtitle">Select the institution type to apply the correct discount tier.</p>
+          </div>
+
+          <div className="card">
+            <div className="card-body">
+              <div className="inst-grid">
+                {INSTITUTIONS.map(inst => (
+                  <div
+                    key={inst.value}
+                    id={`inst-card-${inst.value}`}
+                    className={`inst-card ${institution === inst.value ? 'selected' : ''}`}
+                    onClick={() => onChange(inst.value)}
+                    role="radio"
+                    aria-checked={institution === inst.value}
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === 'Enter' && onChange(inst.value)}
+                  >
+                    <div className="inst-check">✓</div>
+                    <div className="inst-icon">{inst.icon}</div>
+                    <div className="inst-name">{inst.label}</div>
+                    <div className="inst-desc">{inst.desc}</div>
+                    <span className="inst-discount">{inst.discount}% Discount</span>
+                  </div>
+                ))}
+              </div>
+
+              {selected && (
+                <div className="mt-4 p-4 rounded-lg" style={{ background: 'var(--primary-50)', border: '1px solid var(--primary-200)' }}>
+                  <div className="flex items-center gap-2">
+                    <span className="text-success" style={{ fontSize: '1.25rem' }}>✓</span>
+                    <span className="font-semibold text-primary">{selected.label} selected</span>
+                    <span className="badge badge-primary ml-auto">{selected.discount}% off all items</span>
+                  </div>
+                </div>
+              )}
+
+              <div className="page-actions no-print">
+                <button className="btn btn-secondary btn-lg" id="btn-inst-back" onClick={onBack}>← Back</button>
+                <button className="btn btn-primary btn-lg" id="btn-inst-next" onClick={onNext}>
+                  Next: Line Items →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    });
+
+    // ==================== PAGE 3: LINE ITEMS ====================
+    const LineItemRow = memo(({ item, index, onUpdate, onRemove, errors }) => {
+      const handleProductChange = (e) => {
+        const value = e.target.value;
+        if (value === '__CUSTOM__') {
+          onUpdate(item.id, { isCustom: true, productName: '', customName: '', customPrice: '' });
+        } else {
+          onUpdate(item.id, { isCustom: false, productName: value, customName: '', customPrice: '' });
+        }
+      };
+      const itemErrors = errors.filter(e => e.field.startsWith(`item-${item.id}`));
+      const hasError = itemErrors.length > 0;
+
+      return (
+        <div className={`line-item ${hasError ? 'error' : ''} animate-fade-in`}>
+          <div className="line-item-header">
+            <span className="line-item-number">Line #{index + 1}</span>
+            <button className="btn btn-danger btn-sm no-print" onClick={() => onRemove(item.id)}>✕ Remove</button>
+          </div>
+
+          <div className="grid-cols-2" style={{ gap: '0.75rem' }}>
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label">Product</label>
+              {item.isCustom ? (
+                <>
+                  <input
+                    type="text"
+                    className={`form-input ${hasError ? 'error' : ''}`}
+                    placeholder="Enter custom product name"
+                    value={item.customName || ''}
+                    onChange={(e) => onUpdate(item.id, { customName: e.target.value })}
+                  />
+                  {itemErrors.filter(e => e.field.includes('name')).map((e, i) => (
+                    <div key={i} className="form-error">{e.message}</div>
+                  ))}
+                </>
+              ) : (
+                <select className="form-select" value={item.productName} onChange={handleProductChange}>
+                  {MASTER_PRODUCTS.map(p => (
+                    <option key={p.id} value={p.name}>{p.name} — {formatINR(p.basePrice)}</option>
+                  ))}
+                  <option value="__CUSTOM__">➕ Other / Custom Product</option>
+                </select>
+              )}
+            </div>
+
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label">Quantity</label>
+              <QuantityStepper 
+                value={Math.max(1, parseInt(item.quantity) || 1)} 
+                onChange={(val) => onUpdate(item.id, { quantity: val })}
+              />
+            </div>
+          </div>
+
+          {item.isCustom && (
+            <div className="grid-cols-2 mt-3" style={{ gap: '0.75rem' }}>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label">Unit Price (₹)</label>
+                <input
+                  type="number"
+                  className="form-input"
+                  placeholder="Leave blank for TBD"
+                  value={item.customPrice || ''}
+                  onChange={(e) => onUpdate(item.id, { customPrice: e.target.value })}
+                  min="0"
+                  step="0.01"
+                />
+                <div className="form-hint">Enter price to include in total, or leave blank for offline review</div>
+              </div>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label">Notes / Specifications</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Variant, size, color, etc."
+                  value={item.notes || ''}
+                  onChange={(e) => onUpdate(item.id, { notes: e.target.value })}
+                />
+              </div>
+            </div>
+          )}
+
+          {!item.isCustom && (
+            <div className="mt-2">
+              <input
+                type="text"
+                className="form-input"
+                placeholder="Item notes (optional)"
+                value={item.notes || ''}
+                onChange={(e) => onUpdate(item.id, { notes: e.target.value })}
+                style={{ fontSize: '0.875rem' }}
+              />
+            </div>
+          )}
+        </div>
+      );
+    });
+
+    const ItemsPage = memo(({ items, onUpdate, onRemove, onAdd, onNext, onBack, errors, quotePreview }) => {
+      const totalItems = items.reduce((sum, item) => sum + (parseInt(item.quantity) || 1), 0);
+
+      return (
+        <div className="animate-fade-in">
+          <div className="page-header">
+            <h1 className="page-title">📦 Line Items</h1>
+            <p className="page-subtitle">Add products and quantities. Volume discounts apply automatically.</p>
+          </div>
+
+          <div className="layout-split">
+            <div>
+              <div className="card">
+                <div className="card-body">
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="badge badge-secondary">{items.length} products • {totalItems} units</span>
+                    <button className="btn btn-outline btn-sm no-print" id="btn-add-item-top" onClick={onAdd}>+ Add Product</button>
+                  </div>
+
+                  {items.map((item, idx) => (
+                    <LineItemRow
+                      key={item.id}
+                      item={item}
+                      index={idx}
+                      onUpdate={onUpdate}
+                      onRemove={onRemove}
+                      errors={errors}
+                    />
+                  ))}
+
+                  <button 
+                    className="btn btn-secondary w-full no-print" 
+                    id="btn-add-item-bottom"
+                    onClick={onAdd}
+                    style={{ borderStyle: 'dashed', marginTop: '0.5rem' }}
+                  >
+                    + Add Another Product
+                  </button>
+
+                  <div className="page-actions no-print">
+                    <button className="btn btn-secondary btn-lg" id="btn-items-back" onClick={onBack}>← Back</button>
+                    <button className="btn btn-primary btn-lg" id="btn-items-next" onClick={onNext}>
+                      Generate Quotation →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Sticky Preview Sidebar */}
+            <div className="sticky-sidebar">
+              <div className="mini-summary animate-fade-in">
+                <div className="text-sm font-bold text-gray-700 mb-3">💡 Live Estimate</div>
+                {quotePreview ? (
+                  <>
+                    <div className="mini-summary-row">
+                      <span>Items Subtotal</span>
+                      <span className="font-semibold">{formatINR(quotePreview.grossTotalAfterBulk)}</span>
+                    </div>
+                    {quotePreview.discountPercent > 0 && (
+                      <div className="mini-summary-row">
+                        <span>Institutional ({quotePreview.discountPercent}%)</span>
+                        <span className="font-semibold text-success">− {formatINR(quotePreview.institutionalDiscountAmount)}</span>
+                      </div>
+                    )}
+                    <div className="mini-summary-row">
+                      <span>Net Subtotal</span>
+                      <span className="font-semibold">{formatINR(quotePreview.netSubtotalBeforeTax)}</span>
+                    </div>
+                    <div className="mini-summary-row">
+                      <span>GST (18%)</span>
+                      <span>{formatINR(quotePreview.gstAmount)}</span>
+                    </div>
+                    <div className="mini-summary-row">
+                      <span>Delivery</span>
+                      <span className={quotePreview.deliveryFee === 0 ? 'text-success font-semibold' : ''}>{quotePreview.deliveryMessage}</span>
+                    </div>
+                    <div className="mini-summary-row mini-total">
+                      <span>Estimated Total</span>
+                      <span>{formatINR(quotePreview.finalTotal)}</span>
+                    </div>
+                    {quotePreview.movApplied && (
+                      <div className="text-xs text-warning mt-2" style={{ background: 'var(--warning-light)', padding: '0.5rem', borderRadius: 'var(--radius-sm)' }}>
+                        ⚠️ Add {formatINR(2000 - quotePreview.netSubtotalBeforeTax)} more for FREE delivery
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="text-sm text-gray-400 text-center py-4">Add items to see estimate</div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    });
+
+    // ==================== PAGE 4: OFFICIAL QUOTATION ====================
+    const QuotationPage = memo(({ quoteData, customer, onBack, onPrint, onDownloadPDF, onSave, onEmail, isSaving, historyCount }) => {
+      if (!quoteData) {
+        return (
+          <div className="animate-fade-in">
+            <div className="page-header">
+              <h1 className="page-title">📄 Official Quotation</h1>
+            </div>
+            <div className="card">
+              <div className="card-body">
+                <div className="empty-state">
+                  <div className="empty-state-icon">📭</div>
+                  <div className="empty-state-title">No Quotation Generated</div>
+                  <div className="empty-state-desc">Complete the previous steps to generate your official B2B quotation.</div>
+                  <button className="btn btn-primary btn-lg mt-4" onClick={onBack}>Go to Line Items</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      const {
+        lineBreakdown,
+        grossTotalAfterBulk,
+        discountPercent,
+        institutionalDiscountAmount,
+        netSubtotalBeforeTax,
+        gstAmount,
+        deliveryMessage,
+        deliveryFee,
+        finalTotal,
+        institutionDisplay,
+        unrecognizedItems,
+        movApplied,
+        quoteNumber,
+        generatedAt
+      } = quoteData;
+
+      const handleEmailClick = () => {
+        const subject = encodeURIComponent(`Quotation ${quoteNumber} from Ganga Maxx`);
+        const body = encodeURIComponent(
+          `Dear ${customer.name || 'Sir/Madam'}, \n\n` +
+          `Please find our official quotation below:\n\n` +
+          `Quote Number: ${quoteNumber}\n` +
+          `Date: ${formatDate(generatedAt)}\n` +
+          `Total Value: ${formatINR(finalTotal)}\n\n` +
+          `View full quotation: [Attached PDF]\n\n` +
+          `Best regards,\n` +
+          `Ganga Maxx Sales Team\n` +
+          `support@gangamaxx.com | +91-98765-43210`
+        );
+        const mailtoLink = `mailto:${customer.email || ''}?subject=${subject}&body=${body}`;
+        window.location.href = mailtoLink;
+      };
+
+      return (
+        <div className="animate-fade-in">
+          <div className="page-header">
+            <h1 className="page-title">📄 Official Quotation</h1>
+            <p className="page-subtitle">Review, print, download, or email your professional B2B quote.</p>
+          </div>
+
+          {/* Toolbar */}
+          <div className="flex gap-2 mb-4 flex-wrap no-print">
+            <button className="btn btn-secondary btn-sm" id="btn-print" onClick={onPrint}>🖨️ Print</button>
+            <button className="btn btn-secondary btn-sm" id="btn-download" onClick={onDownloadPDF}>📥 Download PDF</button>
+            <button className="btn btn-primary btn-sm" id="btn-save" onClick={onSave} disabled={isSaving}>
+              {isSaving ? <span className="animate-spin">⏳</span> : '💾'} Save to History
+            </button>
+            <button 
+              className="btn btn-outline btn-sm" 
+              id="btn-email-top"
+              onClick={handleEmailClick}
+              disabled={!customer?.email}
+              title={!customer?.email ? 'Add email in Customer Details' : 'Send via email client'}
+            >
+              ✉️ Email Quote
+            </button>
+            <span className="badge badge-secondary ml-auto">{historyCount} saved</span>
+          </div>
+
+          {!customer?.email && (
+            <div className="mb-4 p-3 rounded-lg no-print" style={{ background: 'var(--warning-light)', border: '1px solid #fde047', color: '#92400e', fontSize: '0.875rem' }}>
+              ⚠️ <strong>Email not set.</strong> Go back to Customer Details to add an email address for the Email Quote feature.
+            </div>
+          )}
+
+          <div className="card">
+            <div className="card-body" id="quote-paper-container">
+              <div className="quote-paper" id="quote-paper">
+                <div className="quote-watermark">GANGA MAXX</div>
+
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  {/* Header */}
+                  <div className="flex justify-between items-start flex-wrap gap-4 mb-8">
+                    <div>
+                      <h1 className="text-2xl font-extrabold text-gradient" style={{ letterSpacing: '-0.025em' }}>
+                        GANGA MAXX
+                      </h1>
+                      <p className="text-sm text-gray-500 mt-1">Professional Cleaning & Hygiene Solutions</p>
+                      <div className="badge badge-primary mt-2">B2B COMMERCIAL QUOTATION</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-semibold text-gray-700">Quote #: <span className="text-primary">{quoteNumber}</span></div>
+                      <div className="text-xs text-gray-500 mt-1">Generated: {formatDate(generatedAt)}</div>
+                      <div className="text-xs text-gray-500">Valid for 15 days</div>
+                    </div>
+                  </div>
+
+                  {/* Customer Info */}
+                  {(customer?.name || customer?.company) && (
+                    <div className="summary-block mb-6">
+                      <div className="text-sm font-bold text-gray-700 mb-3">🧾 Bill To</div>
+                      <div className="grid-cols-2">
+                        <div>
+                          {customer.name && <div className="text-base font-semibold text-gray-800">{customer.name}</div>}
+                          {customer.company && <div className="text-sm text-gray-600 mt-1">{customer.company}</div>}
+                          {customer.email && <div className="text-xs text-gray-500 mt-2">📧 {customer.email}</div>}
+                          {customer.phone && <div className="text-xs text-gray-500">📞 {customer.phone}</div>}
+                        </div>
+                        <div>
+                          {customer.address && <div className="text-xs text-gray-500">📍 {customer.address}</div>}
+                          {customer.gstin && <div className="text-xs text-gray-500 mt-2">🏛️ GSTIN: {customer.gstin}</div>}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Institution */}
+                  <div className="mb-5">
+                    <span className="badge badge-secondary">{institutionDisplay}</span>
+                  </div>
+
+                  {/* Table */}
+                  <div className="overflow-x-auto">
+                    <table className="quote-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: '40%' }}>Product / Description</th>
+                          <th className="text-center">Qty</th>
+                          <th className="text-right">Unit Price</th>
+                          <th className="text-right">Discounts</th>
+                          <th className="text-right">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {lineBreakdown.map((item, idx) => (
+                          <tr key={idx} style={item.isUnrecognized ? { background: 'var(--warning-light)' } : {}}>
+                            <td>
+                              <div className="font-medium" style={{ color: item.isUnrecognized ? 'var(--warning)' : 'inherit' }}>
+                                {item.productName}
+                              </div>
+                              {item.notes && <div className="text-xs text-gray-500 mt-1">{item.notes}</div>}
+                              {item.isUnrecognized && <div className="text-xs text-warning mt-1">⚠️ Pending offline review</div>}
+                            </td>
+                            <td className="text-center font-semibold">{item.qty}</td>
+                            <td className="text-right">{item.isUnrecognized ? 'TBD' : formatINR(item.basePrice)}</td>
+                            <td className="text-right text-gray-500">{item.appliedDiscount}</td>
+                            <td className="text-right font-semibold">
+                              {item.isUnrecognized ? <span className="text-gray-400">Excluded</span> : formatINR(item.subtotal)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Summary */}
+                  <div className="summary-block mt-5">
+                    <div className="summary-row">
+                      <span>Items Subtotal (after volume discounts)</span>
+                      <span className="font-semibold">{formatINR(grossTotalAfterBulk)}</span>
+                    </div>
+                    {discountPercent > 0 && (
+                      <div className="summary-row">
+                        <span>Institutional Discount ({discountPercent}%)</span>
+                        <span className="font-semibold text-success">− {formatINR(institutionalDiscountAmount)}</span>
+                      </div>
+                    )}
+                    <div className="summary-row">
+                      <span className="font-semibold">Net Subtotal (before tax)</span>
+                      <span className="font-semibold">{formatINR(netSubtotalBeforeTax)}</span>
+                    </div>
+                    <div className="summary-row">
+                      <span>GST (18%)</span>
+                      <span>{formatINR(gstAmount)}</span>
+                    </div>
+                    <div className="summary-row">
+                      <span>Delivery & Handling</span>
+                      <span className={deliveryFee === 0 ? 'text-success font-semibold' : ''}>{deliveryMessage}</span>
+                    </div>
+                    <div className="summary-row total">
+                      <span>TOTAL INVOICE VALUE</span>
+                      <span>{formatINR(finalTotal)}</span>
+                    </div>
+                    <div className="text-xs text-gray-500 mt-2 text-right">
+                      (INR {finalTotal.toFixed(2)} including all taxes)
+                    </div>
+                  </div>
+
+                  {/* Terms */}
+                  <div className="mt-8 pt-5" style={{ borderTop: '2px solid var(--gray-200)' }}>
+                    <div className="text-sm font-bold text-gray-700 mb-3">📜 Commercial Terms & Conditions</div>
+                    <ol className="text-xs text-gray-600" style={{ paddingLeft: '1.25rem', lineHeight: 1.9 }}>
+                      <li><strong>Validity:</strong> This quotation is valid for 15 days from the date of generation.</li>
+                      <li><strong>Delivery:</strong> Dispatched within 2-3 business days upon payment confirmation.</li>
+                      <li><strong>Payment:</strong> 50% advance for first-time institutional buyers; Net-15 for approved accounts.</li>
+                      <li>
+                        <strong>Minimum Order:</strong> {movApplied 
+                          ? `Minimum order value not met. Delivery fee of ${formatINR(250)} applied.` 
+                          : 'Minimum order value met (≥ ₹2,000). FREE delivery applicable.'}
+                      </li>
+                      {unrecognizedItems.length > 0 && (
+                        <li className="text-warning">
+                          <strong>Pending Items:</strong> Products marked "Pending offline review" are excluded from the financial total and require direct sales confirmation.
+                        </li>
+                      )}
+                      <li><strong>GST:</strong> 18% GST applied as per Government of India regulations. GSTIN required for tax invoice.</li>
+                    </ol>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="mt-8 pt-4 flex justify-between items-end flex-wrap gap-4" style={{ borderTop: '1px solid var(--gray-200)' }}>
+                    <div className="text-xs text-gray-500">
+                      <div className="font-semibold text-gray-700">Ganga Maxx Marketplace</div>
+                      <div>support@gangamaxx.com | +91-98765-43210</div>
+                      <div className="mt-2">Authorized Signatory ___________________</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-400">This is a computer-generated quotation.</div>
+                      <div className="text-xs text-gray-400">Does not require physical signature for validity.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="page-actions no-print">
+            <button className="btn btn-secondary btn-lg" id="btn-quote-back" onClick={onBack}>← Edit Items</button>
+            <button className="btn btn-primary btn-lg" id="btn-email-bottom" onClick={handleEmailClick} disabled={!customer?.email}>
+              ✉️ Email This Quote
+            </button>
+          </div>
+        </div>
+      );
+    });
+
+    // ==================== HISTORY MODAL ====================
+    const HistoryModal = memo(({ isOpen, onClose, history, onLoad, onDelete }) => {
+      if (!isOpen) return null;
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="text-lg font-bold text-gray-800">📚 Saved Quotations</h3>
+              <button className="btn btn-ghost btn-sm" onClick={onClose}>✕</button>
+            </div>
+            <div className="modal-body">
+              {history.length === 0 ? (
+                <div className="empty-state" style={{ padding: '2rem' }}>
+                  <div className="empty-state-icon">📭</div>
+                  <div className="empty-state-title">No saved quotes</div>
+                  <div className="empty-state-desc">Generate and save quotes to build your history</div>
+                </div>
+              ) : (
+                history.map((quote, idx) => (
+                  <div key={idx} className="history-item" onClick={() => { onLoad(quote); onClose(); }}>
+                    <div className="flex-1 truncate">
+                      <div className="font-semibold text-sm text-gray-800">{quote.quoteNumber}</div>
+                      <div className="history-meta">
+                        {formatDate(new Date(quote.savedAt))} • {quote.customer?.name || 'No customer'} • {formatINR(quote.finalTotal)}
+                      </div>
+                    </div>
+                    <button className="btn btn-danger btn-sm no-print" onClick={(e) => { e.stopPropagation(); onDelete(idx); }}>🗑️</button>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-secondary" onClick={onClose}>Close</button>
+            </div>
+          </div>
+        </div>
+      );
+    });
+
+    // ==================== MAIN APP ====================
+    const GangaQuotationApp = () => {
+      const { toasts, addToast, removeToast } = useToast();
+      const [history, setHistory] = useLocalStorage(STORAGE_KEYS.HISTORY, []);
+      const [showHistory, setShowHistory] = useState(false);
+      const [isSaving, setIsSaving] = useState(false);
+      const [currentPage, setCurrentPage] = useState(0);
+      const [direction, setDirection] = useState('right');
+
+      const [appState, setAppState] = useLocalStorage(STORAGE_KEYS.APP_STATE, {
+        customer: { name: '', company: '', email: '', phone: '', address: '', gstin: '' },
+        institution: 'general',
+        items: [
+          { id: Date.now() + Math.random(), productName: MASTER_PRODUCTS[0].name, quantity: 2, isCustom: false, customName: '', customPrice: '', notes: '' },
+          { id: Date.now() + Math.random() + 1, productName: MASTER_PRODUCTS[2].name, quantity: 1, isCustom: false, customName: '', customPrice: '', notes: '' }
+        ]
+      });
+
+      const [customer, setCustomer] = useState(appState.customer);
+      const [institution, setInstitution] = useState(appState.institution);
+      const [items, setItems] = useState(appState.items);
+      const [quoteData, setQuoteData] = useState(null);
+      const [validationErrors, setValidationErrors] = useState([]);
+
+      // Persist state
+      useEffect(() => {
+        setAppState({ customer, institution, items });
+      }, [customer, institution, items]);
+
+      // Auto-calculate
+      const quotePreview = useMemo(() => {
+        return computeQuotation(institution, items, customer);
+      }, [institution, items, customer]);
+
+      useEffect(() => {
+        if (currentPage === 3) {
+          setQuoteData(quotePreview);
+        }
+      }, [currentPage, quotePreview]);
+
+      // Navigation
+      const goToPage = useCallback((pageIndex) => {
+        setDirection(pageIndex > currentPage ? 'right' : 'left');
+        setCurrentPage(pageIndex);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, [currentPage]);
+
+      const nextPage = useCallback(() => {
+        // Validation per page
+        if (currentPage === 0) {
+          if (!customer.name.trim()) {
+            setValidationErrors([{ field: 'name', message: 'Contact name is required' }]);
+            addToast('Please enter the contact name', 'warning', 'Required Field');
+            return;
+          }
+        }
+        if (currentPage === 2) {
+          const customErrors = [];
+          items.forEach(item => {
+            if (item.isCustom && !item.customName?.trim()) {
+              customErrors.push({ field: `item-${item.id}-name`, message: 'Product name is required' });
+            }
+          });
+          if (customErrors.length > 0) {
+            setValidationErrors(customErrors);
+            addToast(`Please fix ${customErrors.length} error(s)`, 'warning', 'Validation Required');
+            return;
+          }
+        }
+        setValidationErrors([]);
+        goToPage(Math.min(3, currentPage + 1));
+      }, [currentPage, customer, items, goToPage, addToast]);
+
+      const prevPage = useCallback(() => {
+        goToPage(Math.max(0, currentPage - 1));
+      }, [currentPage, goToPage]);
+
+      // Customer
+      const handleCustomerChange = useCallback((field, value) => {
+        setCustomer(prev => ({ ...prev, [field]: value }));
+        setValidationErrors([]);
+      }, []);
+
+      // Items
+      const addLineItem = useCallback(() => {
+        setItems(prev => [...prev, {
+          id: Date.now() + Math.random(),
+          productName: MASTER_PRODUCTS[0].name,
+          quantity: 1,
+          isCustom: false,
+          customName: '',
+          customPrice: '',
+          notes: ''
+        }]);
+        addToast('New product line added', 'info');
+      }, [addToast]);
+
+      const removeLineItem = useCallback((id) => {
+        setItems(prev => {
+          if (prev.length <= 1) {
+            addToast('At least one product line is required', 'warning');
+            return prev;
+          }
+          return prev.filter(item => item.id !== id);
+        });
+      }, [addToast]);
+
+      const updateItem = useCallback((id, updates) => {
+        setItems(prev => prev.map(item => item.id === id ? { ...item, ...updates } : item));
+        setValidationErrors(prev => prev.filter(e => !e.field.startsWith(`item-${id}`)));
+      }, []);
+
+      // Export
+      const handlePrint = useCallback(() => {
+        window.print();
+      }, []);
+
+      const handleDownloadPDF = useCallback(async () => {
+        try {
+          addToast('Preparing PDF...', 'info');
+          const element = document.getElementById('quote-paper');
+          const canvas = await html2canvas(element, { scale: 2, useCORS: true, logging: false });
+          const imgData = canvas.toDataURL('image/png');
+
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF('p', 'mm', 'a4');
+          const pdfWidth = pdf.internal.pageSize.getWidth();
+          const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+          pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+          pdf.save(`GangaMaxx_Quote_${quoteData?.quoteNumber || 'Export'}.pdf`);
+          addToast('PDF downloaded successfully', 'success');
+        } catch (err) {
+          console.error(err);
+          addToast('Failed to generate PDF. Try Print instead.', 'error');
+        }
+      }, [quoteData, addToast]);
+
+      const handleSaveQuote = useCallback(() => {
+        if (!quoteData) return;
+        if (quoteData.errors.length > 0) {
+          addToast('Cannot save: Please fix validation errors first', 'error');
+          return;
+        }
+
+        setIsSaving(true);
+        setTimeout(() => {
+          const savedQuote = { ...quoteData, savedAt: new Date().toISOString() };
+          setHistory(prev => [savedQuote, ...prev].slice(0, 50));
+          setIsSaving(false);
+          addToast('Quote saved to history', 'success');
+        }, 400);
+      }, [quoteData, setHistory, addToast]);
+
+      const handleLoadQuote = useCallback((saved) => {
+        setCustomer(saved.customer || {});
+        const inst = INSTITUTIONS.find(i => saved.institutionDisplay?.includes(i.label)) || INSTITUTIONS[0];
+        setInstitution(inst.value);
+        const reconstructed = saved.lineBreakdown.map((line, idx) => ({
+          id: Date.now() + Math.random() + idx,
+          productName: line.isCustom ? '' : line.productName,
+          quantity: line.qty,
+          isCustom: line.isCustom || line.isUnrecognized,
+          customName: line.isCustom ? line.productName : '',
+          customPrice: line.isCustom && !line.isUnrecognized ? line.basePrice : '',
+          notes: line.notes || ''
+        }));
+        setItems(reconstructed.length > 0 ? reconstructed : [{
+          id: Date.now() + Math.random(), productName: MASTER_PRODUCTS[0].name, quantity: 1,
+          isCustom: false, customName: '', customPrice: '', notes: ''
+        }]);
+        setCurrentPage(3);
+        setQuoteData(saved);
+        addToast(`Loaded quote ${saved.quoteNumber}`, 'success');
+      }, [addToast]);
+
+      const handleDeleteHistory = useCallback((index) => {
+        setHistory(prev => prev.filter((_, i) => i !== index));
+        addToast('Quote removed from history', 'info');
+      }, [setHistory, addToast]);
+
+      const handleClearAll = useCallback(() => {
+        if (window.confirm('Clear all data and start fresh?')) {
+          setCustomer({ name: '', company: '', email: '', phone: '', address: '', gstin: '' });
+          setInstitution('general');
+          setItems([{
+            id: Date.now() + Math.random(), productName: MASTER_PRODUCTS[0].name, quantity: 1,
+            isCustom: false, customName: '', customPrice: '', notes: ''
+          }]);
+          setCurrentPage(0);
+          setQuoteData(null);
+          addToast('Form reset to defaults', 'info');
+        }
+      }, [addToast]);
+
+      // Keyboard shortcuts
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.ctrlKey || e.metaKey) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (currentPage < 3) nextPage();
+            }
+          }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+      }, [currentPage, nextPage]);
+
+      const stepProgress = (currentPage / 3) * 100;
+
+      return (
+        <div className="app-shell">
+          <ToastContainer toasts={toasts} onRemove={removeToast} />
+
+          <HistoryModal 
+            isOpen={showHistory} 
+            onClose={() => setShowHistory(false)} 
+            history={history}
+            onLoad={handleLoadQuote}
+            onDelete={handleDeleteHistory}
+          />
+
+          {/* Top Navigation */}
+          <nav className="top-nav no-print">
+            <div className="top-nav-inner">
+              <a href="#" className="brand-lockup" onClick={(e) => { e.preventDefault(); setCurrentPage(0); }}>
+                <div className="brand-icon">🧼</div>
+                <div>
+                  <div className="brand-text">Ganga Maxx</div>
+                  <div className="brand-sub">B2B Quotation Engine</div>
+                </div>
+              </a>
+              <div className="nav-actions">
+                <button className="nav-btn" id="btn-history" onClick={() => setShowHistory(true)}>
+                  📚 History <span className="badge badge-secondary" style={{ marginLeft: '0.25rem' }}>{history.length}</span>
+                </button>
+                <button className="nav-btn" id="btn-reset" onClick={handleClearAll} title="Reset all">🔄 Reset</button>
+              </div>
+            </div>
+          </nav>
+
+          {/* Stepper */}
+          <div className="stepper no-print">
+            <div className="stepper-inner">
+              <div className="stepper-line">
+                <div className="stepper-line-fill" style={{ width: `${stepProgress}%` }}></div>
+              </div>
+              {PAGES.map((page, idx) => (
+                <div 
+                  key={page.id} 
+                  id={`step-tab-${page.key}`}
+                  className={`step ${currentPage === idx ? 'step-active' : ''} ${currentPage > idx ? 'step-completed' : ''}`}
+                  onClick={() => idx < currentPage && goToPage(idx)}
+                >
+                  <div className="step-circle">
+                    {currentPage > idx ? '✓' : page.icon}
+                  </div>
+                  <div className="step-label">{page.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Main Content */}
+          <main className="app-main">
+            {currentPage === 0 && (
+              <CustomerPage 
+                customer={customer} 
+                onChange={handleCustomerChange} 
+                onNext={nextPage}
+                errors={validationErrors}
+              />
+            )}
+
+            {currentPage === 1 && (
+              <InstitutionPage 
+                institution={institution} 
+                onChange={setInstitution} 
+                onNext={nextPage}
+                onBack={prevPage}
+              />
+            )}
+
+            {currentPage === 2 && (
+              <ItemsPage 
+                items={items}
+                onUpdate={updateItem}
+                onRemove={removeLineItem}
+                onAdd={addLineItem}
+                onNext={nextPage}
+                onBack={prevPage}
+                errors={validationErrors}
+                quotePreview={quotePreview}
+              />
+            )}
+
+            {currentPage === 3 && (
+              <QuotationPage 
+                quoteData={quoteData}
+                customer={customer}
+                onBack={prevPage}
+                onPrint={handlePrint}
+                onDownloadPDF={handleDownloadPDF}
+                onSave={handleSaveQuote}
+                onEmail={() => {}}
+                isSaving={isSaving}
+                historyCount={history.length}
+              />
+            )}
+          </main>
+
+          {/* Footer */}
+          <footer className="text-center text-xs text-gray-400 py-6 no-print">
+            Ganga Maxx Marketplace — All prices in INR — GST 18% applied — Auto-saved locally
+          </footer>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<GangaQuotationApp />);
+  </script>
+</body>
+</html>

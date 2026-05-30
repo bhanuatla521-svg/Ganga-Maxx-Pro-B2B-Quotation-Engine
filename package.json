@@ -1,0 +1,11 @@
+{
+  "name": "ganga-maxx-pro",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.3"
+  }
+}
